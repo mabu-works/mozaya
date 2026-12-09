@@ -5,7 +5,7 @@
    ========================================== */
 
 /* ------------------------------------------
-   1. デザイントークン
+   🎨 デザイントークン
    ------------------------------------------ */
 :root {
   --bg: #0a0f1c;
@@ -20,9 +20,9 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
   --danger: #ff6b6b;
-  /* 主要ボタンの地色。白文字とのコントラスト比 4.5:1 以上を満たす濃色グラデーション */
+  /* 🔘 主要ボタンの地色。白文字とのコントラスト比 4.5:1 以上を満たす濃色グラデーション */
   --btn-primary-bg: linear-gradient(135deg, #3b5bdb, #0b7285);
-  /* 旧変数名のエイリアス（既存クラスから参照） */
+  /* 🏷️ 旧変数名のエイリアス（既存クラスから参照） */
   --card: var(--panel);
   --primary: var(--accent);
   --primary-text: #ffffff;
@@ -42,7 +42,7 @@
   --border: #d5dfec;
   --text: #17263e;
   --muted: #5b6f88;
-  /* ライト背景ではティールを濃くし、文字色としてのコントラスト比 4.5:1 以上を満たす */
+  /* 🎨 ライト背景ではティールを濃くし、文字色としてのコントラスト比 4.5:1 以上を満たす */
   --accent-2: #0f766e;
   --shadow: 0 8px 24px rgba(30, 50, 90, 0.1);
   --bar-bg: rgba(243, 245, 250, 0.88);
@@ -51,7 +51,7 @@
 }
 
 /* ------------------------------------------
-   2. ベース
+   🧱 ベース
    ------------------------------------------ */
 * {
   box-sizing: border-box;
@@ -81,7 +81,7 @@ a {
   outline-offset: 2px;
 }
 
-/* スキップリンク（通常は隠し、フォーカス時に表示） */
+/* ⏭️ スキップリンク（通常は隠し、フォーカス時に表示） */
 .skip-link {
   position: absolute;
   left: 0.8rem;
@@ -101,7 +101,7 @@ a {
 }
 
 /* ------------------------------------------
-   3. レイアウト
+   📐 レイアウト
    ------------------------------------------ */
 .topbar-in,
 main,
@@ -118,10 +118,10 @@ main {
 }
 
 /* ------------------------------------------
-   4. コンポーネント
+   🧩 コンポーネント
    ------------------------------------------ */
 
-/* トップバー */
+/* 🔝 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -175,7 +175,7 @@ main {
   justify-content: center;
 }
 
-/* テーマアイコンは現在のテーマ側を表示する（ダーク=月、ライト=太陽） */
+/* 🌙 テーマアイコンは現在のテーマ側を表示する（ダーク=月、ライト=太陽） */
 .theme-toggle .icon-sun {
   display: none;
 }
@@ -192,7 +192,7 @@ main {
   }
 }
 
-/* ページヘッダー */
+/* 📰 ページヘッダー */
 .site-header {
   text-align: center;
   padding: 1.6rem 1rem 0.4rem;
@@ -229,7 +229,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -267,7 +267,7 @@ main {
   border-color: var(--accent);
 }
 
-/* ドロップゾーン */
+/* 📂 ドロップゾーン */
 .drop-zone {
   border: 2px dashed var(--accent);
   border-radius: var(--radius);
@@ -300,7 +300,7 @@ main {
   color: var(--muted);
 }
 
-/* 加工コントロール */
+/* 🎚️ 加工コントロール */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -347,7 +347,7 @@ main {
   accent-color: var(--accent);
 }
 
-/* キャンバス */
+/* 🎨 キャンバス */
 .canvas-wrap {
   position: relative;
   background: var(--canvas-bg);
@@ -372,7 +372,7 @@ main {
   font-size: 0.92rem;
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -424,13 +424,13 @@ main {
   min-height: 1.1em;
 }
 
-/* 既知の注意点（画像端のぼかし透け）への一時対処として赤字で表示する。恒久対応は未決定のため、この注意書きは消さない */
+/* ⚠️ 既知の注意点（画像端のぼかし透け）への一時対処として赤字で表示する。恒久対応は未決定のため、この注意書きは消さない */
 .note-caution {
   color: var(--danger);
   font-weight: 600;
 }
 
-/* 範囲リスト */
+/* 📋 範囲リスト */
 .region-list {
   list-style: none;
   margin: 0;
@@ -457,7 +457,7 @@ main {
   word-break: break-all;
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 🔻 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   color: var(--muted);
   font-size: 0.85rem;

@@ -339,7 +339,7 @@ renderRegionList();
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
-    // アイコン表示は CSS が data-theme で切り替える。ここではラベルだけ更新する
+    // 🖼️ アイコン表示は CSS が data-theme で切り替える。ここではラベルだけ更新する
     if (btn)
       btn.setAttribute(
         "aria-label",
@@ -363,7 +363,7 @@ renderRegionList();
       try {
         localStorage.setItem("mozaya-theme", next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }
