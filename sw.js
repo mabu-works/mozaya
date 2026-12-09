@@ -3,7 +3,7 @@
 // 殻（HTML・CSS・JS・アイコン）をキャッシュし、オフラインでも動くようにする。
 // ==========================================
 
-const CACHE_NAME = "mozaya-v1";
+const CACHE_NAME = "mozaya-v2";
 const CORE = [
   "./",
   "./index.html",

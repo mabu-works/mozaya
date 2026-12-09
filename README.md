@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [mozaya.vercel.app](https://mozaya.vercel.app) |
 | 実装 | 静的 Web サイト（素の HTML / CSS / JavaScript）＋ Windows 版（.NET 8 / WinForms） |
@@ -50,7 +50,7 @@
 - 描画は毎回もとの画像から全範囲を描き直す方式なので、加工が重ねがけで劣化することはありません。
 - モザイクは範囲を小さく縮小してから拡大（スムージング無効）して描画、ぼかしは範囲でクリップしたうえで `ctx.filter` の blur をかけて描画します（隣接ピクセルを使った自然なぼかしになります）。
 - 保存する状態はテーマ（localStorage キー `mozaya-theme`）のみです。画像や加工範囲は保存しません。
-- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: mozaya-v1）。
+- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: mozaya-v2）。
 
 ## 🧭 判断記録
 
