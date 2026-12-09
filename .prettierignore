@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+windows/bin/
+windows/obj/
+windows/tests/bin/
+windows/tests/obj/
+windows/dist/

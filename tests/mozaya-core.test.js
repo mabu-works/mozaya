@@ -91,7 +91,9 @@ test("blockAverage: 一様な色の範囲はその色の平均になる", () => 
 });
 
 test("blockAverage: 市松模様の平均は中間色になる", () => {
-  const data = makePixels(4, 4, (x, y) => ((x + y) % 2 === 0 ? [0, 0, 0, 255] : [255, 255, 255, 255]));
+  const data = makePixels(4, 4, (x, y) =>
+    (x + y) % 2 === 0 ? [0, 0, 0, 255] : [255, 255, 255, 255],
+  );
   const avg = Core.blockAverage(data, 4, 4, 0, 0, 4, 4);
   assert.equal(avg.r, 127.5);
   assert.equal(avg.g, 127.5);
@@ -123,8 +125,8 @@ test("mosaicBlocks: 範囲がブロック格子に分かれ、各ブロックが
       [0, 0, 4, 4],
       [4, 0, 4, 4],
       [0, 4, 4, 4],
-      [4, 4, 4, 4]
-    ]
+      [4, 4, 4, 4],
+    ],
   );
   assert.equal(blocks[0].color.r, 255);
   assert.equal(blocks[0].color.b, 0);
@@ -134,7 +136,9 @@ test("mosaicBlocks: 範囲がブロック格子に分かれ、各ブロックが
 
 test("mosaicBlocks: モザイクをかけると元の画素差が消える（ブロック内一様化の定義）", () => {
   // 4x4 の市松模様に強さ 4（ブロック 4 = 範囲全体で1ブロック）→ 全体が平均色 127.5 になる。
-  const data = makePixels(4, 4, (x, y) => ((x + y) % 2 === 0 ? [0, 0, 0, 255] : [255, 255, 255, 255]));
+  const data = makePixels(4, 4, (x, y) =>
+    (x + y) % 2 === 0 ? [0, 0, 0, 255] : [255, 255, 255, 255],
+  );
   const blocks = Core.mosaicBlocks(data, 4, 4, { x: 0, y: 0, w: 4, h: 4, strength: 4 });
   assert.equal(blocks.length, 1);
   assert.equal(blocks[0].color.r, 127.5);
@@ -157,9 +161,24 @@ test("mosaicBlocks: 画像の途中にある範囲でも座標がずれない", 
 // ---------- 📐 矩形とドラッグ判定 ----------
 
 test("normalizeRect: ドラッグ方向によらず左上・右下にそろう", () => {
-  assert.deepEqual(Core.normalizeRect({ x: 10, y: 20 }, { x: 30, y: 50 }), { x: 10, y: 20, w: 20, h: 30 });
-  assert.deepEqual(Core.normalizeRect({ x: 30, y: 50 }, { x: 10, y: 20 }), { x: 10, y: 20, w: 20, h: 30 });
-  assert.deepEqual(Core.normalizeRect({ x: 30, y: 20 }, { x: 10, y: 50 }), { x: 10, y: 20, w: 20, h: 30 });
+  assert.deepEqual(Core.normalizeRect({ x: 10, y: 20 }, { x: 30, y: 50 }), {
+    x: 10,
+    y: 20,
+    w: 20,
+    h: 30,
+  });
+  assert.deepEqual(Core.normalizeRect({ x: 30, y: 50 }, { x: 10, y: 20 }), {
+    x: 10,
+    y: 20,
+    w: 20,
+    h: 30,
+  });
+  assert.deepEqual(Core.normalizeRect({ x: 30, y: 20 }, { x: 10, y: 50 }), {
+    x: 10,
+    y: 20,
+    w: 20,
+    h: 30,
+  });
   assert.deepEqual(Core.normalizeRect({ x: 5, y: 5 }, { x: 5, y: 5 }), { x: 5, y: 5, w: 0, h: 0 });
 });
 
@@ -239,10 +258,10 @@ test("modeLabel: モードの表示名", () => {
 test("regionInfoText: 範囲リストの書式（Web / Windows 共通）", () => {
   assert.equal(
     Core.regionInfoText(0, { mode: "mosaic", strength: 16, x: 10, y: 20, w: 300, h: 200 }),
-    "1. モザイク（強さ 16） x:10 y:20 幅:300 高さ:200"
+    "1. モザイク（強さ 16） x:10 y:20 幅:300 高さ:200",
   );
   assert.equal(
     Core.regionInfoText(2, { mode: "blur", strength: 40, x: 0, y: 0, w: 4, h: 4 }),
-    "3. ぼかし（強さ 40） x:0 y:0 幅:4 高さ:4"
+    "3. ぼかし（強さ 40） x:0 y:0 幅:4 高さ:4",
   );
 });

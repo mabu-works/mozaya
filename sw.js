@@ -3,7 +3,7 @@
 // 殻（HTML・CSS・JS・アイコン）をキャッシュし、オフラインでも動くようにする。
 // ==========================================
 
-const CACHE_NAME = "mozaya-v2";
+const CACHE_NAME = "mozaya-v3";
 const CORE = [
   "./",
   "./index.html",
@@ -12,22 +12,28 @@ const CORE = [
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
 ];
 
 // 📥 インストール時に殻をキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting()),
   );
 });
 
 // 🧹 古いキャッシュを削除する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -43,6 +49,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         return res;
       });
-    })
+    }),
   );
 });

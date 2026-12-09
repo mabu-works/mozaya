@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 2.0.0 |
+| バージョン | 2.0.1 |
 | 状態 | 公開中 |
 | 稼働先 | [mozaya.vercel.app](https://mozaya.vercel.app) |
 | 実装 | 静的 Web サイト（素の HTML / CSS / JavaScript）＋ Windows 版（.NET 8 / WinForms） |
@@ -45,12 +45,13 @@
 ## 📋 技術メモ
 
 - 素の HTML / CSS / JavaScript のみ。外部リソース・ライブラリ不使用、フォントはシステムの日本語フォントスタック。
+- コード整形は `.prettierrc.json` / `.editorconfig` で基準を固定しています（インデント2、ダブルクォート、printWidth 100）。
 - 純粋ロジック（パラメータ換算・矩形計算・座標変換）は `js/mozaya-core.js` に分離し、`tests/` の単体テスト（25件）で仕様を固定しています。Windows 版の純粋ロジックは `windows/MozayaLogic.cs` で、同じ仕様を `windows/tests/`（35件）で固定しています。
 - もとの画像は元の解像度のままオフスクリーンの Canvas に保持し、表示用 Canvas も同じ解像度で、CSS で画面幅に合わせて縮小表示します。ドラッグ座標は表示倍率から元画像座標へ換算します。
 - 描画は毎回もとの画像から全範囲を描き直す方式なので、加工が重ねがけで劣化することはありません。
 - モザイクは範囲を小さく縮小してから拡大（スムージング無効）して描画、ぼかしは範囲でクリップしたうえで `ctx.filter` の blur をかけて描画します（隣接ピクセルを使った自然なぼかしになります）。
 - 保存する状態はテーマ（localStorage キー `mozaya-theme`）のみです。画像や加工範囲は保存しません。
-- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: mozaya-v2）。
+- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: mozaya-v3）。
 
 ## 🧭 判断記録
 

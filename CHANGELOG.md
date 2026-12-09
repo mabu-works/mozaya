@@ -2,6 +2,21 @@
 
 更新履歴はこのファイルに記録します。
 
+## v2.0.1（2026-12-09）
+
+コード整形とディレクトリ構造の見直し。機能・URL・文言・挙動は不変。
+
+### 変更
+
+- 整形基準として `.prettierrc.json`（printWidth 100、インデント2、ダブルクォート、セミコロンあり、末尾カンマ）と `.editorconfig`（UTF-8 / LF / インデント2）を追加し、densha 等の姉妹サイトと基準を統一
+- Prettier で Web 資産を一括整形（index.html / style.css / app.js / js/mozaya-core.js / sw.js / tests/mozaya-core.test.js / manifest.webmanifest / package.json）。1行に圧縮されていた manifest.webmanifest と package.json も展開表記に統一
+- ディレクトリ構造は点検の結果、姉妹サイトの慣行（ルートに index.html / style.css / sw.js / manifest.webmanifest、画面配線はルートの app.js、純粋ロジックは js/、アイコンは icons/、テストは tests/）と既に一致しているため、公開 URL と資産パスは変更しない
+- Service Worker のキャッシュ名を `mozaya-v3` へ更新（整形で資産の内容が変わるため）
+
+### 継続（既知の注意点）
+
+- 画像端のぼかし透けは未修正のまま引き継ぎ、画面の赤字の注意事項（一時対処）をそのまま維持。恒久対応は検討送り・未決定
+
 ## v2.0.0（2026-12-09）
 
 HTML / CSS / JS の基礎からの再設計（sabasute v3.1.0 方式）。機能・URL・文言の意味は不変。

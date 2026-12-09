@@ -84,7 +84,13 @@ function loadFile(file) {
     dragCurrent = null;
     fileMsg.textContent = "画像を読み込みました。";
     imageInfo.textContent =
-      "ファイル名：" + imageName + "／サイズ：" + img.naturalWidth + " × " + img.naturalHeight + " px（書き出しも同じ解像度です）";
+      "ファイル名：" +
+      imageName +
+      "／サイズ：" +
+      img.naturalWidth +
+      " × " +
+      img.naturalHeight +
+      " px（書き出しも同じ解像度です）";
     noImageMsg.style.display = "none";
     exportBtn.disabled = false;
     render();
@@ -233,7 +239,7 @@ function finishDrag(e) {
     w: rect.w,
     h: rect.h,
     mode: currentMode(),
-    strength: currentStrength()
+    strength: currentStrength(),
   });
   render();
   renderRegionList();
@@ -334,11 +340,19 @@ renderRegionList();
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
     // アイコン表示は CSS が data-theme で切り替える。ここではラベルだけ更新する
-    if (btn) btn.setAttribute("aria-label", theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え");
+    if (btn)
+      btn.setAttribute(
+        "aria-label",
+        theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え",
+      );
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem("mozaya-theme"); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem("mozaya-theme");
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -346,7 +360,11 @@ renderRegionList();
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem("mozaya-theme", next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem("mozaya-theme", next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

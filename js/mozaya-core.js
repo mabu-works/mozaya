@@ -36,7 +36,7 @@
     const block = mosaicBlockSize(strength);
     return {
       smallW: Math.max(1, Math.ceil(w / block)),
-      smallH: Math.max(1, Math.ceil(h / block))
+      smallH: Math.max(1, Math.ceil(h / block)),
     };
   }
 
@@ -51,7 +51,7 @@
     const radius = blurRadius(strength);
     return {
       smallW: Math.max(1, Math.floor(w / radius)),
-      smallH: Math.max(1, Math.floor(h / radius))
+      smallH: Math.max(1, Math.floor(h / radius)),
     };
   }
 
@@ -78,7 +78,7 @@
     const y = (clientY - rect.top) * scaleY;
     return {
       x: Math.max(0, Math.min(canvasWidth, Math.round(x))),
-      y: Math.max(0, Math.min(canvasHeight, Math.round(y)))
+      y: Math.max(0, Math.min(canvasHeight, Math.round(y))),
     };
   }
 
@@ -100,8 +100,21 @@
   // 📋 範囲リストの1行分テキスト（Web / Windows で同じ書式）
   function regionInfoText(index, region) {
     return (
-      (index + 1) + ". " + modeLabel(region.mode) + "（強さ " + region.strength + "）" +
-      " x:" + region.x + " y:" + region.y + " 幅:" + region.w + " 高さ:" + region.h
+      index +
+      1 +
+      ". " +
+      modeLabel(region.mode) +
+      "（強さ " +
+      region.strength +
+      "）" +
+      " x:" +
+      region.x +
+      " y:" +
+      region.y +
+      " 幅:" +
+      region.w +
+      " 高さ:" +
+      region.h
     );
   }
 
@@ -119,7 +132,11 @@
     const y0 = Math.max(0, ry);
     const x1 = Math.min(imageWidth, rx + rw);
     const y1 = Math.min(imageHeight, ry + rh);
-    let r = 0, g = 0, b = 0, a = 0, count = 0;
+    let r = 0,
+      g = 0,
+      b = 0,
+      a = 0,
+      count = 0;
     for (let y = y0; y < y1; y++) {
       for (let x = x0; x < x1; x++) {
         const off = (y * imageWidth + x) * 4;
@@ -143,15 +160,17 @@
     for (let j = 0; j < size.smallH; j++) {
       for (let i = 0; i < size.smallW; i++) {
         const bx = region.x + Math.floor((i * region.w) / size.smallW);
-        const bw = Math.floor(((i + 1) * region.w) / size.smallW) - Math.floor((i * region.w) / size.smallW);
+        const bw =
+          Math.floor(((i + 1) * region.w) / size.smallW) - Math.floor((i * region.w) / size.smallW);
         const by = region.y + Math.floor((j * region.h) / size.smallH);
-        const bh = Math.floor(((j + 1) * region.h) / size.smallH) - Math.floor((j * region.h) / size.smallH);
+        const bh =
+          Math.floor(((j + 1) * region.h) / size.smallH) - Math.floor((j * region.h) / size.smallH);
         blocks.push({
           x: bx,
           y: by,
           w: bw,
           h: bh,
-          color: blockAverage(data, imageWidth, imageHeight, bx, by, bw, bh)
+          color: blockAverage(data, imageWidth, imageHeight, bx, by, bw, bh),
         });
       }
     }
@@ -178,7 +197,7 @@
     regionInfoText: regionInfoText,
     exportFileName: exportFileName,
     blockAverage: blockAverage,
-    mosaicBlocks: mosaicBlocks
+    mosaicBlocks: mosaicBlocks,
   };
 
   if (typeof module !== "undefined" && module.exports) {
